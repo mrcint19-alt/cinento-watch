@@ -1,8 +1,8 @@
 /*
 File: app/api/films/delete/route.ts
-Version: v1.0
-Updated: 2026-04-22 [Europe/Istanbul]
-Status: DELETE FILM API - JSON STORAGE
+Version: v2.1 FINAL LOCKED
+Updated: 2026-04-23 [Europe/Istanbul]
+Status: CLEAN API (NO FRONTEND CODE)
 */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -59,14 +59,9 @@ export async function POST(req: NextRequest) {
 
     fs.writeFileSync(filePath, JSON.stringify(updatedFilms, null, 2), "utf-8");
 
-    return NextResponse.redirect(new URL("/admin/films", req.url), 303);
+    return NextResponse.redirect(new URL("/admin/library", req.url), 303);
   } catch (error) {
     console.error("DELETE FILM ERROR:", error);
     return new NextResponse("Failed to delete film.", { status: 500 });
   }
- }
-   onClick={(e) => {
-   if (!confirm("Are you sure you want to delete this film?")) {
-    e.preventDefault();
-  }
-}}
+}
